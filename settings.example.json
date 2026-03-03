@@ -1,0 +1,71 @@
+{
+  "version": "0.4.5",
+  "defaulttheme": "cloudxact",
+  "website": {
+    "port": 5100,
+    "secret": "<請填入網站 secret>"
+  },
+  "pterodactyl": {
+    "domain": "https://panel.cloudxact.com",
+    "key": "<PTERODACTYL_API_KEY>"
+  },
+  "database": "database.sqlite",
+  "api": {
+    "client": {
+       "api": {
+         "enabled": true,
+         "code": "<API_ACCESS_CODE>"
+       },
+       "j4r": {
+        "enabled": false,
+        "servers": ["Guild id","another guild id"],
+        "every": {
+            "cpu": 5,
+            "ram": 512,
+            "disk": 2048,
+            "servers": 1
+        }
+      },
+       "bot": {
+         "token": "<DISCORD_BOT_TOKEN>",
+         "joinguild": {
+           "_comment": "The Discord bot must be in these servers and have invite permissions.",
+           "enabled": true,
+           "guildid": ["965041568736247818"],
+           "forcejoin": true,
+           "registeredrole": 965042911509098538
+        }
+      },
+      "webhook": {
+        "_comment": "URL of the webhook to send messages to.",
+        "webhook_url": "<WEBHOOK_URL>",
+        "auditlogs": {
+          "_comment": "This feature allows you to log actions, and get an overview of a users actions (only works if done with dashactyl, not ptero)",
+          "enabled": true,
+          "_comment2": "The types of notifications disabled. Values: ADMIN, LOGIN, SERVER, COUPONREDEEM",
+          "disabled": []
+        }
+      },
+      "passwordgenerator": {
+        "signup": true,
+        "length": 15
+      },
+      "allow": {
+        "newusers": true,
+        "regen": true,
+        "server": {
+          "create": true,
+          "modify": true,
+          "delete": true
+        }
+      },
+      "oauth2": {
+        "_comment": "Go to https://discord.dev/ and create an application to set these up.",
+        "id": "<OAUTH2_CLIENT_ID>",
+        "secret": "<OAUTH2_CLIENT_SECRET>",
+        "link": "http://localhost:5100",
+        "callbackpath": "/callback",
+        "prompt": true
+      }
+  }
+}}

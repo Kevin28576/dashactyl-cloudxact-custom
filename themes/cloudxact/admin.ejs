@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>管理員後台 - CloudXact | 免費伺服器</title>
+    <% if (settings.api.arcio.enabled == true) { %>
+    <script async src="https://arc.io/widget.min.js#<%= settings.api.arcio.widgetid %>"></script>
+    <% } %>
+    <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+    <link rel="icon" href="https://docs.cloudxact.com/wp-content/uploads/2022/06/cropped-%E7%84%A1%E6%A8%99%E8%AA%9E-%E9%80%8F-192x192.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700">
+    <link rel="stylesheet" href="/assets/argon/vendor/nucleo/css/nucleo.css" type="text/css">
+    <script src="https://kit.fontawesome.com/7cca1a065f.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/assets/argon/css/argon.css?v=1.2.0" type="text/css">
+</head>
+
+<body>
+    <nav class="sidenav navbar navbar-vertical  fixed-left  navbar-expand-xs navbar-light bg-white" id="sidenav-main">
+        <div class="scrollbar-inner">
+            <div class="sidenav-header  align-items-center">
+                <a class="navbar-brand" href="javascript:void(0)">
+                    <img src="https://cdn.cloudxact.com/img/Banner/Trans/1%20(5).png" height="500" class="navbar-brand-img" alt="Brand Icon here">
+                </a>
+            </div>
+            <div class="navbar-inner">
+                <div class="collapse navbar-collapse" id="sidenav-collapse-main">
+                    <ul class="navbar-nav">
+                        <li class="dropdown-header">主選單</li> 
+                        <li class="nav-item">
+                            <a class="nav-link" href="/dashboard">
+                                <i class="ni ni-tv-2 text-primary"></i>
+                                <span class="nav-link-text">控制面板</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/servers/new">
+                                <i class="fas fa-plus text-green"></i>
+                                <span class="nav-link-text">建立伺服器</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/servers">
+                                <i class="fas fa-server text-purple"></i>
+                                <span class="nav-link-text">查看伺服器</span>
+                            </a>
+                        </li>
+                        <li class="nav-item"><hr class="border-top"></li>
+                        <li class="dropdown-header">其他功能</li> 
+                        <li class="nav-item">
+                            <a class="nav-link" href="/redeem">
+                                <i class="fas fa-save text-yellow"></i>
+                                <span class="nav-link-text">兌換代碼</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" style="cursor:pointer;" data-toggle="modal"
+                                data-target="#modal-notification">
+                                <i class="fas fa-key text-orange"></i>
+                                <span class="nav-link-text">重設密碼</span>
+                            </a>
+                        </li>
+                        <% if (settings.api.client.coins.store.enabled == true) { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/store">
+                                <i class="fas fa-store text-blue"></i>
+                                <span class="nav-link-text">商店</span>
+                            </a>
+                        </li>
+                        <% } %>
+                        <% if (pterodactyl.root_admin == true) { %>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/admin">
+                                <i class="fas fa-user-shield text-red"></i>
+                                <span class="nav-link-text">管理員後台</span>
+                            </a>
+                        </li>
+                        <% } %>
+                        <li class="nav-item"><hr class="border-top"></li>
+                        <li class="dropdown-header">相關連結</li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://discord.gg/cloudxact" target="_blank">
+                                <i class="fa-brands fa-discord text-blue"></i>
+                                <span class="nav-link-text">Discord</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://store.cloudxact.com" target="_blank">
+                                <i class="fas fa-arrow-up-right-from-square text-blue"></i>
+                                <span class="nav-link-text">商城</span>
+                            </a>
+                            <a class="nav-link" href="https://freepanel.cloudxact.com/" target="_blank">
+                                <i class="fas fa-terminal text-blue"></i>
+                                <span class="nav-link-text">控制面板</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Password Warning -->
+
+        <div class="modal fade" id="modal-notification" tabindex="-1" role="dialog" aria-labelledby="modal-notification"
+            aria-hidden="true">
+            <div class="modal-dialog modal-danger modal-dialog-centered modal-" role="document">
+                <div class="modal-content bg-gradient-danger">
+
+                    <div class="modal-header">
+                        <h6 class="modal-title" id="modal-title-notification">您即將重置密碼!
+                        </h6>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="py-3 text-center">
+                            <i class="ni ni-bell-55 ni-3x"></i>
+                            <h4 class="heading mt-4">您確定嗎?</h4>
+                            <p>警告: 按下 "重製密碼" 後將會重置您的面板密碼,下次登入時
+                                只能使用新創建的密碼
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <a href="/regen"><button type="button" class="btn btn-white">重製密碼</button></a>
+                        <button type="button" class="btn btn-link text-white ml-auto" data-dismiss="modal">返回</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal Password Warning END-->
+    </nav>
+    <div class="main-content" id="panel">
+        <nav class="navbar navbar-top navbar-expand navbar-dark bg-primary border-bottom">
+            <div class="container-fluid">
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <% if (settings.api.client.coins.enabled == true) { %>
+                    <button type="button" class="btn btn-default">
+                        <span>LM幣: </span><br>
+                        <span class="badge badge-primary"><%= coins %>枚</span>
+                        <br>
+                        <span>當前資源方案: </span><br>
+                        <span class="badge badge-primary"><%= packagename %></span>
+                    </button>
+                    <% } %>
+                    <% if (req.session.newaccount || req.session.password) { %>
+                    <% if (req.session.newaccount) { %>
+                    <div class="alert alert-default alert-dismissible fade show" role="alert">
+                        <span class="alert-icon"><i class="fas fa-plus-circle"></i></span>
+                        <span class="alert-text"><strong>恭喜!</strong> 您已創建一個新用戶
+                            在面板上</span>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <% } %>
+                    <% if (req.session.password) { %>
+                    <div class="alert alert-success">
+                        <span>Your <% if (!req.session.newaccount) { %>new <% } %>password is
+                            <code><%= req.session.password %></code>! 請確定密碼被放置在安全的環境中</span>
+                    </div>
+                    <div class="alert alert-default alert-dismissible fade show" role="alert">
+                        <span class="alert-icon"><i class="ni ni-like-2"></i></span>
+                        <span class="alert-text"><strong><%= req.session.password %></strong> 是您面板帳號的新密碼。</span>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <% } %>
+                    <% } %>
+                    <% if (req.query.err && req.query.err !== "none") { %>
+                       
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <span class="alert-icon"><i class="fas fa-exclamation-triangle"></i></span>
+                            <span class="alert-text">                                 
+                                <!-- Responses -->
+                            <% if (req.query.err == "MISSINGID") { %>
+                                您沒有提供使用者ID
+                            <% } else if (req.query.err == "INVALIDID" || req.query.err == "MISSINGID") { %>
+                                您提供的使用者ID並沒有註冊過
+                            <% } else if (req.query.err == "MISSINGVARIABLES") { %>
+                                您沒有提供記憶體, 儲存空間, CPU 或 伺服器數量
+                            <% } else if (req.query.err == "MISSINGCOINS") { %>
+                                您沒有提供LM幣數量
+                            <% } else if (req.query.err == "RAMSIZE" || req.query.err == "DISKSIZE" || req.query.err == "CPUSIZE" || req.query.err == "SERVERSIZE") { %>
+                                記憶體、儲存空間、CPU 和伺服器數量不能小於 0,也不能大於 999999999999999
+                            <% } else if (req.query.err == "INVALIDCOINNUMBER") { %>
+                                LM幣數量必須是數字
+                            <% } else if (req.query.err == "COINSIZE") { %>
+                                LM幣數量不能小於0,也不能大於999999999999999
+                            <% } else if (req.query.err == "NOIP") { %>
+                                沒有為該用戶保存 IP
+                            <% } else if(req.query.err == "NONE" && req.query.ip !== undefined) { %>
+                                IP: <%= req.query.ip %>
+                            <% } %>
+                                <!-- Responses END -->
+                                </span>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                       
+                    <% } %>
+                    <!-- Navbar links -->
+                    <ul class="navbar-nav align-items-center  ml-md-auto ">
+                        <li class="nav-item d-xl-none">
+                            <!-- Sidenav toggler -->
+                            <div class="pr-3 sidenav-toggler sidenav-toggler-dark" data-action="sidenav-pin"
+                                data-target="#sidenav-main">
+                                <div class="sidenav-toggler-inner">
+                                    <i class="sidenav-toggler-line"></i>
+                                    <i class="sidenav-toggler-line"></i>
+                                    <i class="sidenav-toggler-line"></i>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-sm-none">
+                            <a class="nav-link" href="#" data-action="search-show" data-target="#navbar-search-main">
+                                <i class="ni ni-zoom-split-in"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav align-items-center  ml-auto ml-md-0 ">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link pr-0" href="#" role="button" data-toggle="dropdown" aria-haspopup="true"
+                                aria-expanded="false">
+                                <div class="media align-items-center">
+                                    <span class="avatar avatar-sm rounded-circle">
+                                        <img alt="Avatar"
+                                            src="https://cdn.discordapp.com/avatars/<%= req.session.userinfo.id%>/<%= req.session.userinfo.avatar%>.jpg?size=1024">
+                                    </span>
+                                    <div class="media-body  ml-2  d-none d-lg-block">
+                                        <span
+                                            class="mb-0 text-sm  font-weight-bold"><%= req.session.userinfo.username%>#<%= req.session.userinfo.discriminator %></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu  dropdown-menu-right ">
+                                <a href="/logout" class="dropdown-item">
+                                    <i class="ni ni-user-run"></i>
+                                    <span>登出</span>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Header -->
+        <!-- Header -->
+        <div class="header bg-primary pb-6">
+            <div class="container-fluid">
+                <div class="header-body">
+                    <div class="row align-items-center py-4">
+                        <div class="col-lg-6 col-7">
+                            <h6 class="h2 text-white d-inline-block mb-0">
+                                您好 <%= req.session.userinfo.username%>,
+                                請問需要什麼服務呢?
+                            </h6>
+                        </div>
+                        <div class="col-lg-6 col-5 text-right">
+                            <a href="<%= settings.pterodactyl.domain %>" class="btn btn-sm btn-neutral">面板</a>
+                            <a href="/servers/new" class="btn btn-sm btn-neutral">建立伺服器</a>
+                        </div>
+                    </div>
+                    <%
+                    let ram = 0;
+                    let disk = 0;
+                    let cpu = 0;
+                    let servers = pterodactyl.relationships.servers.data.length;
+                    for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
+                        ram = ram + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.memory == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.memory : 0);
+                        disk = disk + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.disk == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.disk : 0);
+                        cpu = cpu + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.cpu == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.cpu : 0);
+                    }
+                %>
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card card-stats">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">儲存空間</h5>
+                                            <span class="h2 font-weight-bold mb-0"><%= disk %>MB /
+                                                <%= (packages ? packages.disk : 0) + extraresources.disk %>MB</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div
+                                                class="icon icon-shape bg-gradient-red text-white rounded-circle shadow">
+                                                <i class="fas fa-hard-drive"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card card-stats">
+                                <!-- Card body -->
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">記憶體</h5>
+                                            <span class="h2 font-weight-bold mb-0"><%= ram %>MB /
+                                                <%= (packages ? packages.ram : 0) + extraresources.ram %>MB</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div
+                                                class="icon icon-shape bg-gradient-orange text-white rounded-circle shadow">
+                                                <i class="fas fa-memory"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card card-stats">
+                                <!-- Card body -->
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">CPU</h5>
+                                            <span class="h2 font-weight-bold mb-0"><%= cpu %>% /
+                                                <%= (packages ? packages.cpu : 0) + extraresources.cpu %>%</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div
+                                                class="icon icon-shape bg-gradient-green text-white rounded-circle shadow">
+                                                <i class="fas fa-microchip"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card card-stats">
+                                <!-- Card body -->
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">伺服器</h5>
+                                            <span class="h2 font-weight-bold mb-0"><%= servers %> /
+                                                <%= (packages ? packages.servers : 0) + extraresources.servers %>
+                                                台<%= (packages ? packages.servers : 0) + extraresources.servers == 1 ? "" : "" %></span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div
+                                                class="icon icon-shape bg-gradient-info text-white rounded-circle shadow">
+                                                <i class="fas fa-server"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Page content -->
+        <div class="container-fluid mt--6">
+            <div class="row">
+                <div class="col-xl-6 col-md-6">
+                    <!-- Dark Chart -->
+                    <div class="card">
+                        <div class="card-header border-0">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h3 class="mb-0">更改用戶資源</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <form action="/setresources">
+                                <div class="form-group">
+                                    <label for="discordUserID"><i class="fa-brands fa-discord"></i> Discord 使用者 ID:</label>
+                                    <input type="number" class="form-control form-control-alternative" placeholder="747071881169076264" name="id">
+                                </div>
+                                <div class="form-group">
+                                    <label for="userMemory"><i class="fas fa-hard-drive"></i> 記憶體</label>
+                                    <input type="number" class="form-control form-control-alternative" placeholder="128" name="ram">
+                                </div>
+                                <div class="form-group">
+                                    <label for="userDisk"><i class="fas fa-memory"></i> 儲存空間</label>
+                                    <input type="number" class="form-control form-control-alternative" placeholder="512" name="disk">
+                                </div>
+                                <div class="form-group">
+                                    <label for="userCPU"><i class="fas fa-microchip"></i> CPU</label>
+                                    <input type="number" class="form-control form-control-alternative" placeholder="100" name="cpu">
+                                </div>
+                                <div class="form-group">
+                                    <label for="userServers"><i class="fas fa-server"></i> 伺服器</label>
+                                    <input type="number" class="form-control form-control-alternative" placeholder="10" name="servers">
+                                </div>
+                                    <button type="submit"
+                                        class="btn btn-outline-primary"><i class="fa fa-pen-to-square"></i> 更改</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header border-0">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h3 class="mb-0">使用者資訊</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+
+                                <label for="id"><i class="fa-brands fa-discord"></i> Discord 使用者 ID:</label>
+                                <input class="form-control" name="id" id="userinfoid" placeholder="747071881169076264"><br><br>
+                                <button type="submit" class="btn btn-primary" onclick="getUserInfo()"><i class="fa fa-plus"></i> 獲取用戶資訊</button>
+
+                                <script>
+                                    async function getUserInfo() {
+                                        let userinfo = await fetch("/userinfo?id=" + document.getElementById("userinfoid").value);
+                                        alert(await userinfo.text())
+                                    }
+                                </script>
+
+                            </div>
+                            <hr>
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h3 class="mb-0">移除使用者</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+
+                                <p>此功能只會重資料庫中移除,並不會刪除帳號<br></p>
+                                <form action="/remove_account">
+                                    <label for="id"><i class="fa-brands fa-discord"></i> Discord 使用者 ID:</label>
+                                    <input class="form-control" name="id" placeholder="747071881169076264"><br><br>
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-trash"></i> 移除</button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header border-0">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h3 class="mb-0">變更用戶資源方案</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-group">
+                                        <label for="discordUserID"><i class="fa-brands fa-discord"></i> Discord 使用者 ID</label>
+                                        <input type="number" class="form-control form-control-alternative" placeholder="747071881169076264" id="pkgid">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="userPackage"><i class="fas fa-box"></i> 資源方案</label>
+                                        <select class="form-control" id="package">
+                                            <% for (let [name, value] of Object.entries(settings.api.client.packages.list)) { %>
+                                            <option value="<%= name %>"><%= name %> (記憶體: <%= value.ram %>MB, 儲存空間: <%= value.disk %>MB, CPU: <%= value.cpu %>%, 伺服器: <%= value.servers %>)</option>
+                                            <% } %>
+                                        </select>
+                                    </div>
+                                    <a onclick="submitForm()">
+                                        <button type="button"
+                                            class="btn btn-outline-primary"><i class="fa fa-pen-to-square"></i> 更改</button>
+                                    </a>
+                                </form>
+                                <script>
+                                    async function submitForm() {
+                                        let id = encodeURIComponent(document.getElementById("pkgid").value);
+                                        let packagename = encodeURIComponent(document.getElementById("package").value);
+                                        window.location.href = "/setplan?id=" + id + "&package=" + packagename
+                                    }
+                                  </script>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                    <% if (settings.api.client.coins.enabled == true) { %>
+                    <div class="card">
+                        <div class="card-header border-0">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h3 class="mb-0">
+                                        設定用戶LM幣
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <form action="/setcoins">
+                                <div class="form-group">
+                                    <label for="discordUserID"><i class="fa-brands fa-discord"></i> Discord 使用者 ID:</label>
+                                    <input type="number" class="form-control form-control-alternative" placeholder="747071881169076264" name="id">
+                                </div>
+                                <div class="form-group">
+                                    <label for="userCoins"><i class="fas fa-money-bill-1"></i> LM幣</label>
+                                    <input type="number" class="form-control form-control-alternative" placeholder="100" name="coins">
+                                </div>
+                                    <button type="submit"
+                                        class="btn btn-outline-primary"><i class="fa fa-pen-to-square"></i> 更改</button>
+                            </form>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header border-0">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h3 class="mb-0">建立或更改兌換代碼</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+
+                                <form action="/create_coupon">
+                                    <label for="code"><i class="fas fa-ticket"></i> 兌換代碼:</label>
+                                    <input class="form-control" name="code" placeholder="留空來隨機生成代碼"><br><br>
+                                    <label for="coins"><i class="fas fa-money-bill-1"></i> LM幣:</label>
+                                    <input class="form-control" name="coins" type="number"><br><br>
+                                    <label for="ram"><i class="fas fa-memory"></i> 記憶體:</label>
+                                    <input class="form-control" name="ram" type="number"><br><br>
+                                    <label for="disk"><i class="fas fa-hard-drive"></i> 儲存空間:</label>
+                                    <input class="form-control" name="disk" type="number"><br><br>
+                                    <label for="cpu"><i class="fas fa-microchip"></i> CPU:</label>
+                                    <input class="form-control" name="cpu" type="number"><br><br>
+                                    <label for="servers"><i class="fas fa-server"></i> 伺服器:</label>
+                                    <input class="form-control" name="servers" type="number"><br><br>
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-plus"></i> 創建</button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header border-0">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h3 class="mb-0">移除兌換代碼</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+
+                                <form action="/revoke_coupon">
+                                    <label for="code"><i class="fas fa-ticket"></i> 兌換代碼:</label>
+                                    <input class="form-control" name="code"><br><br>
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-trash"></i> 移除</button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="/assets/argon/vendor/jquery/dist/jquery.min.js"></script>
+        <script src="/assets/argon/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/assets/argon/vendor/js-cookie/js.cookie.js"></script>
+        <script src="/assets/argon/vendor/jquery.scrollbar/jquery.scrollbar.min.js"></script>
+        <script src="/assets/argon/vendor/jquery-scroll-lock/dist/jquery-scrollLock.min.js"></script>
+        <script src="/assets/argon/vendor/chart.js/dist/Chart.min.js"></script>
+        <script src="/assets/argon/vendor/chart.js/dist/Chart.extension.js"></script>
+        <script src="/assets/argon/js/argon.js?v=1.2.0"></script>
+        <script>
+            //Version Script
+            fetch("https://real2two.github.io/dashactyl/version")
+                .then(res => Promise.resolve(res.json()).then(ver => {
+                    let currentver = "<%= settings.version.replace(/"/g, `\\\\"`) %>";
+                    if (ver.version == currentver) {
+                        document.getElementById("latestversion").innerHTML = `v${currentver} (latest)`;
+                    } else {
+                        document.getElementById("latestversion").innerHTML = `v<%= settings.version %> (latest: ${ver.version})`;
+                    };
+                }));
+        </script>
+</body>
+
+</html>

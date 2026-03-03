@@ -1,0 +1,13 @@
+node_modules/
+npm-debug.log*
+.env
+.env.*
+database.sqlite
+settings.json
+settings.local.json
+*.sqlite
+.DS_Store
+.vscode/
+coverage/
+dist/
+package-lock.json
